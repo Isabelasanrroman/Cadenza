@@ -23,10 +23,18 @@ app = Flask(__name__)
 app.json = CadenzaJSONProvider(app)
 app.secret_key = os.getenv("FLASK_SECRET_KEY") or "cadenza-chave-local-trocar"
 app.config["SESSION_COOKIE_HTTPONLY"] = True
-app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
-app.config["SESSION_COOKIE_SECURE"] = False
-CORS(app, resources={r"/*": {"origins": ["http://localhost:5173", "http://127.0.0.1:5173"]}}, supports_credentials=True)
+app.config["SESSION_COOKIE_SAMESITE"] = "None"
+app.config["SESSION_COOKIE_SECURE"] = True
 
+CORS(
+    app,
+    origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "https://cadenza-eta.vercel.app/"
+    ],
+    supports_credentials=True
+)
 
 def login_obrigatorio(funcao):
     @wraps(funcao)
